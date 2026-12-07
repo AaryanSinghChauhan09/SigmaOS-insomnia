@@ -14,7 +14,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use insomnia2::{Event, Insomnia, Insomnia2};
+use insomnia::{Event, Insomnia, InsomniaStore};
 
 fn fail(msg: impl std::fmt::Display) -> ExitCode {
     eprintln!("sigmaos-insomnia: {msg}");
@@ -81,7 +81,7 @@ fn main() -> ExitCode {
         Ok(v) => v,
         Err(code) => return code,
     };
-    let mut store = match Insomnia2::load_from(&path) {
+    let mut store = match InsomniaStore::load_from(&path) {
         Ok(s) => s,
         Err(e) => return fail(format!("cannot load {}: {e}", path.display())),
     };

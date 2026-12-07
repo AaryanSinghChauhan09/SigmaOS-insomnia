@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-insomnia2: insomnia2 component model.
+//! SigmaOS-insomnia: insomnia component model.
 //!
 //! Real implementation: insomnias, events, validation, deterministic storage.
 //! Replaces the placeholder stub.
@@ -24,7 +24,7 @@ pub struct Event {
 }
 
 #[derive(Debug)]
-pub enum Insomnia2Error {
+pub enum InsomniaError {
     EmptyInsomniaName,
     DuplicateInsomnia(String),
     EmptyEventSubject,
@@ -32,7 +32,7 @@ pub enum Insomnia2Error {
     CorruptLine(usize),
 }
 
-impl fmt::Display for Insomnia2Error {
+impl fmt::Display for InsomniaError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::EmptyInsomniaName => write!(f, "insomnia name must not be empty"),
@@ -44,15 +44,15 @@ impl fmt::Display for Insomnia2Error {
     }
 }
 
-impl std::error::Error for Insomnia2Error {}
+impl std::error::Error for InsomniaError {}
 
-pub struct Insomnia2 {
+pub struct InsomniaStore {
     pub name: String,
     insomnias: BTreeMap<String, Insomnia>,
     events: BTreeMap<String, Event>,
 }
 
-impl Insomnia2 {
+impl InsomniaStore {
     pub fn new(name: impl Into<String>) -> Self {
         Self {
             name: name.into(),
@@ -61,13 +61,13 @@ impl Insomnia2 {
         }
     }
 
-    pub fn add_insomnia(&mut self, item: Insomnia) -> Result<(), Insomnia2Error> {
+    pub fn add_insomnia(&mut self, item: Insomnia) -> Result<(), InsomniaError> {
         if item.name.trim().is_empty() {
-            return Err(Insomnia2Error::EmptyInsomniaName);
+            return Err(InsomniaError::EmptyInsomniaName);
         }
         let id = item.id.clone();
         if self.insomnias.contains_key(&id) {
-            return Err(Insomnia2Error::DuplicateInsomnia(id.clone()));
+            return Err(InsomniaError::DuplicateInsomnia(id.clone()));
         }
         self.insomnias.insert(id, item);
         Ok(())
@@ -81,9 +81,9 @@ impl Insomnia2 {
         self.insomnias.get(id)
     }
 
-    pub fn add_event(&mut self, event: Event) -> Result<(), Insomnia2Error> {
+    pub fn add_event(&mut self, event: Event) -> Result<(), InsomniaError> {
         if event.subject.trim().is_empty() {
-            return Err(Insomnia2Error::EmptyEventSubject);
+            return Err(InsomniaError::EmptyEventSubject);
         }
         self.events.insert(event.id.clone(), event);
         Ok(())
@@ -137,15 +137,15 @@ impl Insomnia2 {
 
     /// Load items and events previously written by `save_to`.
     /// Missing files yield an empty store; malformed lines are rejected.
-    pub fn load_from(path: &std::path::Path) -> Result<Self, Insomnia2Error> {
+    pub fn load_from(path: &std::path::Path) -> Result<Self, InsomniaError> {
         let mut store = Self::new("default");
         let text = match std::fs::read_to_string(path) {
             Ok(t) => t,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(store),
-            Err(e) => return Err(Insomnia2Error::Io(e)),
+            Err(e) => return Err(InsomniaError::Io(e)),
         };
         for (lineno, line) in text.lines().enumerate() {
-            let bad = || Insomnia2Error::CorruptLine(lineno + 1);
+            let bad = || InsomniaError::CorruptLine(lineno + 1);
             let fields: Vec<&str> = line.split('\t').collect();
             match fields.as_slice() {
                 ["M", id, name, kind, detail] => {
@@ -191,15 +191,15 @@ mod tests {
 
     #[test]
     fn test_create() {
-        let m = Insomnia2::new("Insomnia2");
-        assert_eq!(m.name, "Insomnia2");
+        let m = InsomniaStore::new("InsomniaStore");
+        assert_eq!(m.name, "InsomniaStore");
         assert_eq!(m.insomnia_count(), 0);
         assert_eq!(m.event_count(), 0);
     }
 
     #[test]
     fn test_add_insomnia() {
-        let mut m = Insomnia2::new("Insomnia2");
+        let mut m = InsomniaStore::new("InsomniaStore");
         m.add_insomnia(sample_insomnia("a1", "Alpha")).unwrap();
         assert_eq!(m.insomnia_count(), 1);
         assert!(m.get_insomnia("a1").is_some());
@@ -207,20 +207,20 @@ mod tests {
 
     #[test]
     fn test_empty_name_rejected() {
-        let mut m = Insomnia2::new("Insomnia2");
+        let mut m = InsomniaStore::new("InsomniaStore");
         assert!(m.add_insomnia(sample_insomnia("x", "   ")).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected() {
-        let mut m = Insomnia2::new("Insomnia2");
+        let mut m = InsomniaStore::new("InsomniaStore");
         m.add_insomnia(sample_insomnia("x", "One")).unwrap();
         assert!(m.add_insomnia(sample_insomnia("x", "Two")).is_err());
     }
 
     #[test]
     fn test_event_validation() {
-        let mut m = Insomnia2::new("Insomnia2");
+        let mut m = InsomniaStore::new("InsomniaStore");
         let bad = Event {
             id: "e1".into(),
             subject: "".into(),

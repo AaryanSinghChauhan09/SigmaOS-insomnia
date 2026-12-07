@@ -1,10 +1,10 @@
 [package]
-name = "SigmaOS-insomnia2"
+name = "SigmaOS-insomnia"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS insomnia2 component"
+description = "SigmaOS insomnia component"
 
 [lib]
-name = "insomnia2"
+name = "insomnia"
 path = "src/lib.rs"

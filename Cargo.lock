@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "SigmaOS-insomnia2"
+name = "SigmaOS-insomnia"
 version = "0.1.0"

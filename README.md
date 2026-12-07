@@ -1,4 +1,4 @@
-# SigmaOS-insomnia2
+# SigmaOS-insomnia
 
 Insomnia API client compatibility layer for SigmaOS
 

@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-insomnia2
+// Integration test for SigmaOS-insomnia
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use insomnia2 as _;
+use insomnia as _;
 
 #[test]
 fn crate_links_and_runs() {

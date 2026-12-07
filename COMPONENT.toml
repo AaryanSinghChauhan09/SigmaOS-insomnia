@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-insomnia2"
+name = "SigmaOS-insomnia"
 tier = 2
 stability = "beta"
 language = "rust"
