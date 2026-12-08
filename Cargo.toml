@@ -8,3 +8,7 @@ description = "SigmaOS insomnia component"
 [lib]
 name = "insomnia"
 path = "src/lib.rs"
+
+[[bin]]
+name = "SigmaOS-insomnia"
+path = "src/main.rs"
