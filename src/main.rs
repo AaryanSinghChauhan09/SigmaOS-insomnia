@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-insomnia — CLI over the persistent insomnia store.
 //!
 //! Commands:
