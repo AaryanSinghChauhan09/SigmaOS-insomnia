@@ -1,6 +1,6 @@
 ---
 name: sigmaos-insomnia-maintenance
-description: Maintain SigmaOS-insomnia (system): Insomnia API client compatibility layer for SigmaOS
+description: "Maintain SigmaOS-insomnia (system): Insomnia API client compatibility layer for SigmaOS"
 ---
 
 # SigmaOS-insomnia Maintenance & Parity Skill
