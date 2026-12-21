@@ -7,7 +7,7 @@ description = "Insomnia API client compatibility layer for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["SigmaOS-insomnia", "sigmaos-insomnia"]
 depends_on = []
 
 [maturity]
