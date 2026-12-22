@@ -6,7 +6,7 @@ Insomnia API client compatibility layer for SigmaOS
 
 SigmaOS-insomnia is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `component`
+**Provides:** `SigmaOS-insomnia`, `sigmaos-insomnia`
 
 **Depends on:** (none)
 
